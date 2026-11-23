@@ -16,10 +16,10 @@ Tema pubblico (`pub_theme`) — viste Blade, asset Mix, nessun dominio (no model
 - Gli asset CSS usano `resources/css/app.css`; il vecchio bootstrap Mix non è più l'entrypoint
 
 ## Miglioramenti UX
-- Header: `auth()->user()?->name ?? __('Welcome')` — fix null + miglioramento UX (nessun "Guest")
-- Login/Register già presenti in `@else`, flusso chiaro
+- Header pubblico: lingua in alto a destra, CTA localizzate per guest e avatar iniziale con menu profilo/logout per autenticati.
+- La vista lingua è standalone: riceve URL precomputati e non usa `$this` fuori da Livewire.
 - Design: disciplina anti-slop (token, stati, elevazione, prefer-reduced-motion)
 
 ## Note
-- Tema attualmente `unused` (`config/xra.php`: `pub_theme = BsItalia`)
+- Tema attivo nel tenant locale (`config/localhost/xra.php`: `pub_theme = Four`); il tema globale resta `BsItalia`.
 - `docs/` migliorato con scopo chiaro (BMAD + second brain)

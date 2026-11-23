@@ -50,14 +50,7 @@
         {{ __('Skip to main content') }}
     </a>
 
-    <!-- Header -->
-    <header class="bg-white shadow-sm border-b border-gray-200">
-        @if(isset($header))
-            {{ $header }}
-        @else
-            <x-navigation />
-        @endif
-    </header>
+    <x-pub_theme::navigation />
 
     <!-- Main Content -->
     <main id="main-content" class="flex-1">
