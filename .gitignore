@@ -1,4 +1,5 @@
-/node_modules
+/node_modules/
+/vendor/
 package-lock.json
 *.lock
 /.docs-archive/
@@ -7,3 +8,6 @@ package-lock.json
 # screenshot di comparazione visiva (artefatti locali)
 docs/project/visual-comparison/
 docs/visual-comparison/
+# Dipendenze: mai nel repo di un modulo/tema, a qualsiasi profondita' (ADR Xot 0044)
+node_modules/
+vendor/
