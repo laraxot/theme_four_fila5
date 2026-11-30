@@ -3,3 +3,7 @@ package-lock.json
 *.lock
 /.docs-archive/
 /public/hot
+
+# screenshot di comparazione visiva (artefatti locali)
+docs/project/visual-comparison/
+docs/visual-comparison/
