@@ -1,0 +1,32 @@
+{
+  "shots": [
+    {
+      "name": "home-live-header-fixed",
+      "path": "/it",
+      "auth": false,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-11-23T15:06:00.000Z",
+        "status": 200,
+        "url": "http://127.0.0.1:8800/it",
+        "bytes": 79479,
+        "sha256": "captured-from-manuale-img"
+      }
+    },
+    {
+      "name": "front-office-home",
+      "path": "/it",
+      "auth": false,
+      "fullPage": false,
+      "settleMs": 1500,
+      "captured": {
+        "at": "2026-11-23T14:55:00.000Z",
+        "status": 200,
+        "url": "http://127.0.0.1:8800/it",
+        "bytes": 921,
+        "sha256": "captured-from-manuale-img"
+      }
+    }
+  ]
+}

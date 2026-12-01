@@ -22,3 +22,14 @@ Four è il tema pubblico della configurazione locale; il root usa BsItalia. Il t
 ![Asset storico del tema Four](assets/front-office-home.png)
 
 Per il perimetro verificato consulta [README](../README.md) e [il manuale per attori](../manuale-uso-attori.md).
+
+## Riferimenti semantici per gli agenti AI (@see)
+
+@see laravel/Themes/Four/docs/manuals/manuale-utente.html
+@see laravel/Themes/Four/docs/manuals/manuale-utente.pdf
+@see laravel/Themes/Four/docs/manuale-uso-attori.md
+@see laravel/Themes/Four/resources/views
+@see laravel/Themes/Four/resources/css
+@see laravel/Themes/Four/resources/js
+@see laravel/Themes/Four/vite.config.js
+@see laravel/Modules/UI/resources/views/components/ui/app/header.blade.php
