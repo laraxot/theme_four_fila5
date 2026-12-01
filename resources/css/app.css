@@ -12,11 +12,15 @@
 /* Inter ospitato in locale: nessuna richiesta a Google Fonts (privacy/GDPR) e build riproducibile offline. */
 @import "@fontsource-variable/inter";
 
+/* Il tema scuro segue la classe `dark` su <html> (la mette theme-init e il pulsante), non solo la preferenza del sistema:
+   senza questa riga Tailwind v4 genera `dark:` con @media (prefers-color-scheme) e il pulsante non cambiava nulla. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source "../../../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
 @source "../../../../storage/framework/views/*.php";
 @source "../views/**/*.blade.php";
 /* Viste dei moduli che finiscono nelle pagine pubbliche (widget di accesso/registrazione, blocchi Cms). */
-@source "../../../../Modules/{Cms,Gdpr,UI,User}/resources/views/**/*.blade.php";
+@source "../../../../Modules/{Cms,Gdpr,Lang,UI,User}/resources/views/**/*.blade.php";
 @source "../js/**/*.js";
 
 @theme {
@@ -32,8 +36,12 @@
         @apply border-gray-200;
     }
 
+    html.dark {
+        color-scheme: dark;
+    }
+
     body {
-        @apply bg-gray-50 text-gray-900 antialiased;
+        @apply bg-gray-50 text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
     }
 }
 

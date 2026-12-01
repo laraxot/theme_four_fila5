@@ -37,6 +37,7 @@
 
     <!-- Fonts -->
     <!-- Styles -->
+    <x-pub_theme::theme-init />
     @livewireStyles
     @filamentStyles
     @vite(['resources/css/app.css', 'resources/js/app.js'],'themes/Four')
@@ -44,7 +45,7 @@
     <!-- Custom Styles -->
     @stack('styles')
 </head>
-<body class="h-full font-sans antialiased bg-gray-50">
+<body class="min-h-full font-sans antialiased bg-gray-50 dark:bg-gray-950 dark:text-gray-100">
     <!-- Skip to main content for accessibility -->
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-50">
         {{ __('Skip to main content') }}
@@ -112,7 +113,7 @@
     @stack('scripts')
 
     <!-- Alpine.js -->
-    <!-- <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script> -->
+    <!-- Alpine arriva da Livewire (auto-iniettato nelle pagine con un componente Livewire/Volt): non caricarne un secondo da CDN, toglie $persist -->
 
     <!-- Custom Scripts -->
     @stack('custom-scripts')

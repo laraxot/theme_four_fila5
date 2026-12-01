@@ -21,7 +21,7 @@ Misure del 2026-11-30 (curl dell'HTML, screenshot Playwright, console del browse
 
 ## Atteso e reale
 
-Stato alle 11:05: D01–D08 **aperti**, D09 e D10 **chiusi**, D11 da rimisurare.
+Stato al 2026-12-01 13:55: **D01–D06 e D12 chiusi** (resoconto nella story), D09 e D10 chiusi, **D07 e D08 aperti** (mancano i testi legali: `/it/cookie-policy` e' vuota), D11 da rimisurare.
 
 | ID | Atteso (dalla vista) | Reale (misura) | Causa radice verificata | Correzione | Owner |
 |---|---|---|---|---|---|

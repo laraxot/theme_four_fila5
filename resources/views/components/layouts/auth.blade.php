@@ -22,6 +22,7 @@
 
     <!-- Fonts -->
     <!-- Styles -->
+    <x-pub_theme::theme-init />
     @livewireStyles
     @filamentStyles
     @vite(['resources/css/app.css', 'resources/js/app.js'], 'themes/Four')
