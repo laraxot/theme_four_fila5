@@ -38,3 +38,9 @@ Issue e pull request su [GitHub](https://github.com/laraxot/theme_four_fila5). L
 ---
 
 **Tema** `Four` · **Laraxot ecosystem** · package standalone per applicazioni Laravel
+
+## Confini
+Modulo/tema Laraxot: documenti e firme in Media, notifiche (email/WhatsApp) in Notify, preventivi e fatturazione in Billing, stock in Warehouse, personale in Employee, clienti in Customer. Nessun duplicato di dominio.
+
+## Documentazione
+Manuali per tipo di utente in [`docs/manuals/`](docs/manuals/).

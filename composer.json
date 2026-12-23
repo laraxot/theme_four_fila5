@@ -1,13 +1,18 @@
 {
     "name": "laraxot/theme_four_fila5",
-    "description": "theme for Laraxot projects (AGID-compliant, Tailwind-based)",
+    "description": "Tema Four per Laraxot: tema pubblico Blade con Tailwind CSS 4, Vite e Vue 3 per applicazioni Laravel e Filament 5.",
     "keywords": [
-        "laraxot",
+        "theme",
+        "frontend",
+        "blade",
+        "tailwindcss",
+        "vite",
+        "vue",
         "laravel",
         "filament",
-        "theme_sixteen",
-        "Laravel",
-        "Ticket module"
+        "filament-5",
+        "laraxot",
+        "php"
     ],
     "homepage": "https://github.com/laraxot/theme_four_fila5",
     "license": "MIT",
