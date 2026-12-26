@@ -10,18 +10,18 @@
 @endphp
 <section class="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-2 lg:items-start lg:py-16">
     <div>
-        <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">{{ __('gdpr::register.title') }}</h1>
-        <p class="mt-4 text-lg text-gray-600">{{ __('gdpr::register.subtitle') }}</p>
+        <h1 class="text-balance text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">{{ __('gdpr::register.title') }}</h1>
+        <p class="mt-4 text-pretty text-lg text-gray-600 dark:text-gray-300">{{ __('gdpr::register.subtitle') }}</p>
 
         @if ($benefits !== [])
             <ul class="mt-8 space-y-5" aria-label="{{ __('gdpr::register.sections.benefits') }}">
                 @foreach ($benefits as $benefit)
                     @if (is_array($benefit))
                         <li class="flex gap-3">
-                            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true"></span>
+                            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary-600 dark:bg-primary-400" aria-hidden="true"></span>
                             <div>
-                                <p class="font-semibold text-gray-900">{{ $benefit['title'] ?? '' }}</p>
-                                <p class="text-sm text-gray-600">{{ $benefit['description'] ?? '' }}</p>
+                                <p class="font-semibold text-gray-900 dark:text-white">{{ $benefit['title'] ?? '' }}</p>
+                                <p class="text-pretty text-sm text-gray-600 dark:text-gray-300">{{ $benefit['description'] ?? '' }}</p>
                             </div>
                         </li>
                     @endif
@@ -41,7 +41,7 @@
         <p class="mt-6 text-xs text-slate-400">{{ __('gdpr::register.form.terms_notice') }}</p>
         <p class="mt-4 text-sm text-slate-300">
             {{ __('gdpr::register.already_registered') }}
-            <a href="{{ url('/'.$lang.'/auth/login') }}" class="font-semibold text-blue-400 hover:text-blue-300">{{ __('gdpr::register.login') }}</a>
+            <a href="{{ url('/'.$lang.'/auth/login') }}" class="font-semibold text-primary-300 underline-offset-4 hover:underline">{{ __('gdpr::register.login') }}</a>
         </p>
     </div>
 </section>

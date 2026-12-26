@@ -1,32 +1,30 @@
-{{-- CTA Banner Block - Theme Zero (Fallback) --}}
-<section style="padding: 40px 20px; background: #1e40af; color: white; text-align: center;">
-    <div style="max-width: 800px; margin: 0 auto;">
-        @if(isset($title))
-            <h2 style="font-size: 2rem; font-weight: bold; margin-bottom: 1rem;">
-                {{ $title }}
-            </h2>
+{{--
+  Blocco invito all'azione del Cms. Prima: blu fisso (#1e40af) con stili inline, fuori dalla palette del sito e
+  del pannello. Ora fondo primary scuro, lo stesso verde del marchio, uguale in chiaro e in scuro.
+--}}
+<section class="bg-primary-900 px-5 py-20 text-center text-white sm:px-8 dark:bg-primary-950" @isset($anchor) id="{{ $anchor }}" @endisset>
+    <div class="mx-auto max-w-3xl">
+        @isset($title)
+            <h2 class="text-balance text-3xl font-bold tracking-tight">{{ $title }}</h2>
+        @endisset
+
+        @isset($description)
+            <p class="mx-auto mt-4 max-w-2xl text-pretty text-lg leading-8 text-primary-100">{{ $description }}</p>
+        @endisset
+
+        @if (isset($cta_primary) || isset($cta_secondary))
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+                @isset($cta_primary)
+                    <a href="{{ $cta_primary['url'] ?? '#' }}" class="inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-semibold text-primary-900 transition-colors hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                        {{ $cta_primary['label'] ?? __('Get started') }}
+                    </a>
+                @endisset
+                @isset($cta_secondary)
+                    <a href="{{ $cta_secondary['url'] ?? '#' }}" class="inline-flex min-h-12 items-center rounded-full px-6 text-sm font-semibold text-white ring-1 ring-white/40 ring-inset transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                        {{ $cta_secondary['label'] ?? __('Learn more') }}
+                    </a>
+                @endisset
+            </div>
         @endif
-
-        @if(isset($description))
-            <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.9; line-height: 1.5;">
-                {{ $description }}
-            </p>
-        @endif
-
-        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
-            @if(isset($cta_primary))
-                <a href="{{ $cta_primary['url'] ?? '#' }}" 
-                   style="background: white; color: #1e40af; padding: 12px 24px; border-radius: 4px; font-weight: 600; text-decoration: none; display: inline-block;">
-                    {{ $cta_primary['label'] ?? 'Inizia' }}
-                </a>
-            @endif
-
-            @if(isset($cta_secondary))
-                <a href="{{ $cta_secondary['url'] ?? '#' }}" 
-                   style="border: 2px solid white; color: white; padding: 10px 24px; border-radius: 4px; font-weight: 600; text-decoration: none; display: inline-block;">
-                    {{ $cta_secondary['label'] ?? 'Scopri' }}
-                </a>
-            @endif
-        </div>
     </div>
 </section>

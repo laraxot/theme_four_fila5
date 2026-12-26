@@ -43,6 +43,15 @@
     body {
         @apply bg-gray-50 text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
     }
+
+    /* Niente parola sola sull'ultima riga dei paragrafi (rilevatore impeccable: "straggler"). */
+    p {
+        text-wrap: pretty;
+    }
+
+    ::selection {
+        @apply bg-primary-200 text-primary-950;
+    }
 }
 
 @layer components {
@@ -51,7 +60,7 @@
     }
 
     .btn-primary {
-        @apply btn bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500;
+        @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
     }
 
     .btn-secondary {
@@ -59,7 +68,7 @@
     }
 
     .input {
-        @apply w-full px-3 py-2 text-sm border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500;
+        @apply w-full px-3 py-2 text-sm border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
     }
 
     .card {
@@ -75,4 +84,39 @@
     .text-balance {
         text-wrap: balance;
     }
+}
+
+/* Banner e finestra dei cookie (modulo Gdpr): il modulo colora con var(--bs-primary), pensata per i temi
+   Bootstrap Italia, e con un blu di riserva fuori dalla palette di questo tema. Qui la variabile prende il
+   primary del sito (lo stesso del pannello) e in tema scuro il banner smette di essere un riquadro bianco.
+   Fuori da @layer: lo stile del banner e' un <style> senza layer, che vincerebbe su qualunque regola in un layer. */
+:root {
+    --bs-primary: var(--color-primary-700);
+}
+
+.dark .gdpr-cookiebar,
+.dark .gdpr-cookiedialog {
+    background: var(--color-gray-900);
+    color: var(--color-gray-100);
+    border-color: var(--color-primary-400);
+}
+
+.dark .gdpr-cookiebar a,
+.dark .gdpr-cookiedialog a,
+.dark .gdpr-cookiebar .gdpr-close.gdpr-close,
+.dark .gdpr-cookiedialog .gdpr-close.gdpr-close {
+    color: var(--color-primary-300);
+}
+
+.dark .gdpr-cookiebar .gdpr-btn.gdpr-btn,
+.dark .gdpr-cookiedialog .gdpr-btn.gdpr-btn {
+    border-color: var(--color-primary-400);
+    background: var(--color-primary-400);
+    color: var(--color-gray-950);
+}
+
+.dark .gdpr-cookiebar .gdpr-btn.gdpr-btn--outline,
+.dark .gdpr-cookiedialog .gdpr-btn.gdpr-btn--outline {
+    background: transparent;
+    color: var(--color-primary-300);
 }
