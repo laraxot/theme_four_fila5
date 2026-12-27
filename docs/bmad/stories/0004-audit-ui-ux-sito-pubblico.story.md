@@ -45,3 +45,12 @@ traduzioni JSON).
 
 - Informativa privacy e condizioni d'uso: linkate dalla registrazione, non esistono (ora 404, prima pagine vuote).
 - CSS pubblico 970 kB: daisyUI non usato nelle viste del tema, import di Filament da ridurre.
+
+## Seconda passata (2026-12-27): CSS piu' leggero
+
+- Misurato il peso di ogni import: tables 140 kB, infolists 38 kB (nessuna pagina pubblica li usa), daisyUI 80 kB
+  oltre ai componenti usati. Tolti i primi due, daisyUI con `include:` dei soli componenti presenti nelle viste in
+  `@source`. 972 -> 737 kB (gzip 111 -> 88).
+- Verifica: 16 schermate (4 pagine x telefono/desktop x chiaro/scuro) identiche al pixel a quelle di prima; menu
+  lingua (daisyUI dropdown) aperto e visibile.
+- Coordinamento con la story 0064 (claim parallelo sugli stessi file, #234): nota scritta li'.

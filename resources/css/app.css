@@ -1,13 +1,13 @@
 @import "tailwindcss";
 /* Componenti Filament (form di accesso/registrazione, notifiche) fuori dal pannello: senza queste regole i widget
-   del sito pubblico erano testo nudo con icone giganti. Percorsi relativi a laravel/Themes/Four/resources/css. */
+   del sito pubblico erano testo nudo con icone giganti. Percorsi relativi a laravel/Themes/Four/resources/css.
+   Niente tables e infolists: nessuna pagina pubblica mostra tabelle o schede Filament e pesavano 180 kB su 970.
+   Se una pagina pubblica ne aggiunge una, rimettere qui l'import del pacchetto. */
 @import "../../../../vendor/filament/support/resources/css/index.css";
 @import "../../../../vendor/filament/actions/resources/css/index.css";
 @import "../../../../vendor/filament/forms/resources/css/index.css";
-@import "../../../../vendor/filament/infolists/resources/css/index.css";
 @import "../../../../vendor/filament/notifications/resources/css/index.css";
 @import "../../../../vendor/filament/schemas/resources/css/index.css";
-@import "../../../../vendor/filament/tables/resources/css/index.css";
 @import "../../../../vendor/filament/widgets/resources/css/index.css";
 /* Inter ospitato in locale: nessuna richiesta a Google Fonts (privacy/GDPR) e build riproducibile offline. */
 @import "@fontsource-variable/inter";
@@ -29,6 +29,10 @@
 
 @plugin "daisyui" {
     themes: light --default, dark --prefersdark;
+    /* Solo i componenti daisyUI che le viste incluse in @source usano davvero (il selettore lingua: button,
+       dropdown, menu; i blocchi e i widget dei moduli: card, stat, badge, alert, collapse, steps, avatar, tab).
+       Tutti gli altri erano 80 kB di CSS mai usato. */
+    include: button, dropdown, menu, card, stat, badge, alert, collapse, steps, avatar, tab;
 }
 
 @layer base {
