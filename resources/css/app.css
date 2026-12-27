@@ -25,6 +25,18 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Token semantici (audit UI/UX Pro Max + Taste + Impeccable): i componenti usano
+       surface/ink/muted/line/accent, mai palette grezze sparse. Valori = gray/primary
+       gia' in uso, cosi' il cambio e' di nome, non di aspetto. */
+    --color-surface: var(--color-gray-50);
+    --color-surface-raised: var(--color-white);
+    --color-ink: var(--color-gray-900);
+    --color-ink-muted: var(--color-gray-600);
+    --color-line: var(--color-gray-200);
+    --color-accent: var(--color-primary-600);
+    --color-accent-strong: var(--color-primary-700);
+    --color-focus: var(--color-primary-500);
 }
 
 @plugin "daisyui" {
@@ -60,7 +72,7 @@
 
 @layer components {
     .btn {
-        @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+        @apply inline-flex min-h-11 items-center justify-center px-4 py-2 text-sm font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
     }
 
     .btn-primary {
@@ -123,4 +135,23 @@
 .dark .gdpr-cookiedialog .gdpr-btn.gdpr-btn--outline {
     background: transparent;
     color: var(--color-primary-300);
+}
+
+/* Focus visibile da tastiera su ogni elemento interattivo (WCAG 2.2 AA 2.4.7/2.4.13):
+   focus-visible, non focus, cosi' il mouse non lascia anelli permanenti. */
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+/* Movimento ridotto: niente transizioni/animazioni per chi lo chiede al sistema. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
